@@ -57,7 +57,7 @@ This sets `"userland-proxy": false` in `/etc/docker/daemon.json` so OMC sees rea
 ## 5. Start OMC
 
 ```bash
-docker compose up -d
+sudo docker compose up -d
 ```
 
 ## 6. Host forwarding
@@ -73,7 +73,7 @@ It enables IP forwarding and allows traffic between the Docker networks and that
 ## 7. Get the setup token
 
 ```bash
-docker compose logs app | grep -i token
+sudo docker compose logs app | grep -i token
 ```
 
 The line reads `Setup token: ...`.
