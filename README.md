@@ -1,3 +1,5 @@
+> **Legacy bundle:** Canonical operator files live in [OMC `deploy/host/`](https://github.com/cellio-dev/OMC/tree/dev/deploy/host). This repository remains for existing installs until retirement is approved. Use pull-only `docker-compose.yml` (no local `build:`).
+
 # Quick Start
 
 **You need:** a Debian or Ubuntu server with a static IP, a DNS name for the portal (for example `vpn.example.com`), and router forwards for TCP 443 and UDP 1194 to the server. TCP 443 is the enrollment portal. An optional VPN fallback, off until Settings → VPN enables it, listens on container port 1443 and is published as host port 10443. Recommended: forward public TCP 443 on your firewall to this server's port 10443. Two public IPs need no .env changes (portal on IP1:443, VPN TCP on IP2:443 forwarded to :10443). One public IP: move the portal to host port 9443 (`PORTAL_PUBLISH=0.0.0.0:9443:8444`, portal public port 9443) and forward IP:443 to :10443. Forward TCP 80 as well if you use Let's Encrypt: port 80 is required for certificate issuance and renewal.
@@ -32,9 +34,9 @@ On Ubuntu, replace `debian` with `ubuntu` in both repo URLs. Log out and back in
 sudo mkdir -p /opt/omc/scripts
 sudo chown -R "$USER": /opt/omc
 cd /opt/omc
-curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/cellio-dev/omc-deploy/main/docker-compose.yml
-curl -fsSL -o scripts/ensure_userland_proxy.py https://raw.githubusercontent.com/cellio-dev/omc-deploy/main/scripts/ensure_userland_proxy.py
-curl -fsSL -o scripts/host-setup.sh https://raw.githubusercontent.com/cellio-dev/omc-deploy/main/scripts/host-setup.sh
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/cellio-dev/OMC/dev/deploy/host/docker-compose.yml
+curl -fsSL -o scripts/ensure_userland_proxy.py https://raw.githubusercontent.com/cellio-dev/OMC/dev/deploy/host/scripts/ensure_userland_proxy.py
+curl -fsSL -o scripts/host-setup.sh https://raw.githubusercontent.com/cellio-dev/OMC/dev/deploy/host/scripts/host-setup.sh
 chmod +x scripts/host-setup.sh
 ```
 

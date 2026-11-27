@@ -1,3 +1,8 @@
+# OMC host deployment (pull published images only — no build contexts).
+# Prod (VPS): docker login ghcr.io && docker compose pull && docker compose up -d
+# Dev/build from source: use docker-compose.yml at the OMC repository root instead.
+name: omc-host
+
 services:
   db:
     image: postgres:16.14-alpine
@@ -18,11 +23,6 @@ services:
 
   app:
     image: ${OMC_APP_IMAGE:-ghcr.io/cellio-dev/omc-app:latest}
-    build:
-      context: ./app
-      args:
-        EXPECTED_OPENVPN_VERSION: ${OPENVPN_VERSION:-2.7.8}
-        EXPECTED_POSTGRES_VERSION: ${POSTGRES_VERSION:-16.14}
     depends_on:
       db:
         condition: service_healthy
@@ -69,11 +69,6 @@ services:
 
   portal:
     image: ${OMC_PORTAL_IMAGE:-ghcr.io/cellio-dev/omc-portal:latest}
-    build:
-      context: ./app
-      args:
-        EXPECTED_OPENVPN_VERSION: ${OPENVPN_VERSION:-2.7.8}
-        EXPECTED_POSTGRES_VERSION: ${POSTGRES_VERSION:-16.14}
     # Skip the root entrypoint (no /data). Run as ovpn with a read-only rootfs.
     entrypoint: ["python", "-m", "appliance.portal"]
     depends_on:
@@ -107,10 +102,6 @@ services:
 
   openvpn:
     image: ${OMC_OPENVPN_IMAGE:-ghcr.io/cellio-dev/omc-openvpn:latest}
-    build:
-      context: ./openvpn
-      args:
-        OPENVPN_VERSION: ${OPENVPN_PACKAGE:-2.7.8-bookworm1}
     cap_drop: [ALL]
     cap_add: [NET_ADMIN, SETUID, SETGID, KILL]
     # Supplementary group ovpn (gid 10001), shared with the app, so root can read

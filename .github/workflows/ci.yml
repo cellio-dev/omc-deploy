@@ -1,0 +1,17 @@
+name: check
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate pull-only docker compose
+        run: |
+          echo 'DB_PASSWORD=ci-compose-config-test' > .env
+          docker compose config
+          ! grep -q '^[[:space:]]*build:' docker-compose.yml
